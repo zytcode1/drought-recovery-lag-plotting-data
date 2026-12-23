@@ -1,0 +1,7 @@
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+scipy>=1.11
+cartopy>=0.22      # only for Fig. 1 (site map)
+geopandas>=0.14    # only for Fig. 1 (site map)
+openpyxl>=3.1      # only for reading the Excel workbooks

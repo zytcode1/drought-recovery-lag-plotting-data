@@ -1,19 +1,67 @@
-# Plotting data — Recovery lag of respiration and photosynthesis shapes post-drought net carbon exchange
+# Plotting data & reproduction code — Recovery lag of respiration and photosynthesis shapes post-drought net carbon exchange
 
-This repository provides the direct plotting data behind the four main-text
-figures of the manuscript
+This repository accompanies the manuscript
 
 > **Recovery lag of respiration and photosynthesis shapes post-drought net
 > carbon exchange**
 
-so that editors and reviewers can inspect every value shown in the figures.
+It provides the direct plotting data behind the four main-text figures as
+Excel workbooks, plus self-contained scripts that read **only** these
+workbooks and regenerate the figures exactly, so that editors and
+reviewers can inspect every value and reproduce every panel.
 
-## Contents
+## Repository layout
 
-One Excel workbook per main-text figure. Each workbook starts with a
-`README` sheet explaining the sheets, followed by one sheet per figure
-panel. Uncertainty intervals are site-cluster bootstrap 95% confidence
-intervals unless noted otherwise.
+```
+├── Fig1_plotting_data.xlsx     direct plotting data behind Figs. 1–4
+├── Fig2_plotting_data.xlsx     (one workbook per figure; each starts
+├── Fig3_plotting_data.xlsx      with a README sheet, then one sheet
+├── Fig4_plotting_data.xlsx      per figure panel)
+├── code/                       figure scripts reading ONLY the workbooks
+├── figures/main/               reference outputs (fig1–4 png/tiff/svg)
+└── requirements.txt
+```
+
+## Reproducing the figures
+
+```bash
+pip install -r requirements.txt
+cd code
+python fig1_study_sites.py    # writes ../figures/main/fig1.png/.tiff/.svg
+python fig2_carbon_budgets.py # fig2
+python fig3_gradients.py      # fig3
+python fig4_controls.py       # fig4
+```
+
+Each script reads its figure's workbook (`../Fig<N>_plotting_data.xlsx`)
+and regenerates the corresponding figure into `figures/main/`. On the
+authors' machine (Python 3.11, numpy 2.0, pandas 2.3, matplotlib 3.10)
+the regenerated PNGs are byte-identical to the figures in the
+manuscript; with other library versions the numeric content is identical
+and only pixel-level rendering may differ.
+
+Fig. 1's map panel additionally needs `cartopy` and `geopandas`
+(Natural Earth 110 m land data are downloaded automatically on first
+use). The remaining panels and figures need only numpy / pandas /
+matplotlib / scipy / openpyxl.
+
+## Scripts
+
+| Script | Output | Reads (sheets of Fig<N>_plotting_data.xlsx) |
+|---|---|---|
+| `code/fig1_study_sites.py` | Fig. 1 | a_site_map, bcd_example_trajectories, bcd_recovery_days, efg_lag_values |
+| `code/fig2_carbon_budgets.py` | Fig. 2 | a_scatter_points, a_binned_medians, a_spearman, b_mirror_means, c_sink_source_transitions, d_budget_anatomy |
+| `code/fig3_gradients.py` | Fig. 3 | a_pathway_shares, b_median_lag, c_mirror_means, d_sink_to_source |
+| `code/fig4_controls.py` | Fig. 4 | a_grid, b_confusion_*, c_oof_predictions_*, (c_binned_curve is recomputed inline) |
+
+`code/plot_common.py` is the shared module (plotting style, colour
+scheme, site-cluster bootstrap helpers) imported by the scripts.
+
+## Excel workbooks
+
+Each workbook starts with a `README` sheet describing its sheets,
+followed by one sheet per figure panel. Uncertainty intervals are
+site-cluster bootstrap 95% confidence intervals unless noted otherwise.
 
 | Workbook | Sheets | Content |
 |---|---|---|
